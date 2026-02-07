@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Sweetest Babi 🍫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body{
+  background: linear-gradient(135deg,#3e1f0e,#ff8fab);
+  color:#fff;
+  overflow:hidden;
+}
+.slider{
+  display:flex;
+  width:600%;
+  height:100vh;
+  transition:0.6s ease-in-out;
+}
+.slide{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+  text-align:center;
+}
+h1{
+  font-size:2.3rem;
+  margin-bottom:15px;
+}
+p{
+  font-size:1.1rem;
+  max-width:500px;
+  line-height:1.6;
+}
+button{
+  margin-top:30px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+}
+button:hover{
+  background:#ff2f55;
+}
+
+/* hearts animation */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes float{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-110vh); opacity:0;}
+}
+
+/* chocolate */
+#choco{
+  font-size:120px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+#loveText{
+  display:none;
+  font-size:2rem;
+  margin-top:20px;
+  color:#ffe066;
+  animation:pop 0.6s ease;
+}
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+  <!-- Slide 1 -->
+  <div class="slide">
+    <h1>🍫 Happy Chocolate Day 🍫</h1>
+    <p>
+      Hey Babi 💕<br>
+      This little website is made only for you.<br>
+      Because you are sweeter than any chocolate.
+    </p>
+    <button onclick="next()">Next 💖</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h1>My Favorite Chocolate 🤎</h1>
+    <p>
+      You make my bad days better,<br>
+      my smiles brighter,<br>
+      and my life warmer.<br><br>
+      Just like chocolate… but better 😌
+    </p>
+    <button onclick="next()">Next 🍫</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h1>Message From Sonai 💌</h1>
+    <p>
+      If love had a flavor,<br>
+      it would taste like you.<br><br>
+      Sweet, comforting,<br>
+      and impossible to forget 💖
+    </p>
+    <button onclick="next()">Next 💕</button>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h1>My Sweet Promise 🤞</h1>
+    <p>
+      I promise to stand by you,<br>
+      care for you,<br>
+      annoy you a little 😜<br><br>
+      and love you endlessly.
+    </p>
+    <button onclick="next()">Next 🤍</button>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <h1>Forever Yours 💖</h1>
+    <p>
+      Happy Chocolate Day, Babi 🍫<br>
+      This chocolate is sweet,<br>
+      but YOU are sweeter.<br><br>
+      — Your Sonai 💕
+    </p>
+    <button onclick="next()">Surprise 🎁</button>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide">
+    <h1>Take a Bite 🍫😉</h1>
+    <p>Tap the chocolate, my love</p>
+
+    <div id="choco" onclick="bite()">🍫</div>
+    <div id="loveText">I LOVE YOU BABI ❤️</div>
+  </div>
+
+</div>
+
+<script>
+let index = 0;
+function next(){
+  index++;
+  document.getElementById("slider").style.transform =
+    "translateX(-"+index*100+"vw)";
+}
+
+/* floating hearts */
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* chocolate bite */
+function bite(){
+  document.getElementById("choco").style.transform="scale(0.8)";
+  document.getElementById("loveText").style.display="block";
+}
+</script>
+
+</body>
+</html>
